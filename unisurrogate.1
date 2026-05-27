@@ -1,0 +1,30 @@
+.TH unisurr 1 "April, 2009"
+.SH NAME
+unisurr \- Given a Unicode codepoint outside plane 0, reports its surrogate decomposition
+.SH SYNOPSIS
+.B unisurr ([option flags]) codepoint
+.SH DESCRIPTION
+.I unisurr
+reads a Unicode codepoint from the command line and, if it lies outside plane 0, reports
+its UTF-16 surrogate decomposition. The codepoint may be given in raw hexadecimal or
+with the prefixes "0x" or "U+".
+.br
+.SH COMMAND LINE FLAGS
+.br
+.IP "-h"
+Print usage information.
+.IP "-v"
+Print version information.
+.sp
+.SH REFERENCES
+Unicode Standard, version 5.1
+.SH AUTHOR
+Bill Poser
+.br
+billposer@alum.mit.edu
+.SH LICENSE
+GNU General Public License
+
+
+
+

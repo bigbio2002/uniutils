@@ -1,0 +1,12 @@
+Fix ExplicateUTF8 so that -o flag works when reading from a pipe.
+
+Modify unidesc to report U+FEFF as BOM rather than
+       (just as) Arabic Presentation Form.
+Update character data and unirange.c to Unicode 5.2.
+
+Modify script for generating unirange.c to handle undefined ranges too.
+We can base this on the Consortium file Blocks.txt, but need to integrate
+the CSUR blocks and Gaspar Sinai's Hungarian runes block.
+
+Make BMPONLY define for unihist available via configure.
+
