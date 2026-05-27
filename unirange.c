@@ -22,7 +22,11 @@ struct cr Range_Table []={
 {0x0750,0x077F,"Arabic Supplement"},
 {0x0780,0x07BF,"Thaana"},
 {0x07C0,0x07FF,"NKo"},
-{0x08C0,0x08FF,"Undefined"},
+{0x0800,0x083F,"Samaritan"},
+{0x0840,0x085F,"Mandaic"},
+{0x0860,0x086F,"Syriac Supplement"},
+{0x0870,0x089F,"Arabic Extended-B"},
+{0x08A0,0x08FF,"Arabic Extended-A"},
 {0x0900,0x097F,"Devanagari"},
 {0x0980,0x09FF,"Bengali"},
 {0x0A00,0x0A7F,"Gurmukhi"},
@@ -51,15 +55,23 @@ struct cr Range_Table []={
 {0x1760,0x177F,"Tagbanwa"},
 {0x1780,0x17FF,"Khmer"},
 {0x1800,0x18AF,"Mongolian"},
-{0x18B0,0x18FF,"Undefined"},
+{0x18B0,0x18FF,"Canadian Syllabics*"},
 {0x1900,0x194F,"Limbu"},
 {0x1950,0x197F,"Tai Le"},
 {0x1980,0x19DF,"New Tai Lue"},
 {0x19E0,0x19FF,"Khmer Symbols"},
 {0x1A00,0x1A1F,"Buginese"},
-{0x1A20,0x1AFF,"Undefined"},
+{0x1A20,0x1AAF,"Tai Tham"},
+{0x1AB0,0x1AFF,"Combining Diacritical Marks Extended"},
 {0x1B00,0x1B7F,"Balinese"},
-{0x1B80,0x1CFF,"Undefined"},
+{0x1B80,0x1BBF,"Sudanese"},
+{0x1BC0,0x1BFF,"Batak"},
+{0x1C00,0x1C4F,"Lepcha"},
+{0x1C50,0x1C7F,"Ol Chiki"},
+{0x1C80,0x1C8F,"Cyrillic Extended-C"},
+{0x1C90,0x1CBF,"Georgian Extended"},
+{0x1CC0,0x1CCF,"Sudanese Suppliment"},
+{0x1CD0,0x1CFF,"Vedic Extensions"},
 {0x1D00,0x1D7F,"Phonetic Extensions"},
 {0x1D80,0x1DBF,"Phonetic Extensions Supplement"},
 {0x1DC0,0x1DFF,"Combining Diacritical Marks Supplement"},
@@ -95,9 +107,11 @@ struct cr Range_Table []={
 {0x2D00,0x2D2F,"Georgian Supplement"},
 {0x2D30,0x2D7F,"Tifinagh"},
 {0x2D80,0x2DDF,"Ethiopic Extended"},
+{0x2DE0,0x2DFF,"Cyrillic Extended-A"},
 {0x2E00,0x2E7F,"Supplemental Punctuation"},
 {0x2E80,0x2EFF,"CJK Radicals Supplement"},
 {0x2F00,0x2FDF,"Kangxi Radicals"},
+/* gap */
 {0x2FF0,0x2FFF,"Ideographic Description Characters"},
 {0x3000,0x303F,"CJK Symbols and Punctuation"},
 {0x3040,0x309F,"Hiragana"},
@@ -115,20 +129,38 @@ struct cr Range_Table []={
 {0x4E00,0x9FFF,"CJK Unified Ideographs"},
 {0xA000,0xA48F,"Yi Syllables"},
 {0xA490,0xA4CF,"Yi Radicals"},
-{0xA4D0,0xA6FF,"Undefined"},
+{0xA4D0,0xA4FF,"Lisu"},
+{0xA500,0xA63F,"Vai"},
+{0xA640,0xA69F,"Cyrillic Extended-B"},
+{0xA6A0,0xA6FF,"Bamum"},
 {0xA700,0xA71F,"Modifier Tone Letters"},
 {0xA720,0xA7FF,"Latin Extended-D"},
 {0xA800,0xA82F,"Syloti Nagri"},
-{0xA830,0xA83F,"Undefined"},
+{0xA830,0xA83F,"Common Indic Number Forms"},
 {0xA840,0xA87F,"Phags-pa"},
-{0xA880,0xABFF,"Undefined"},
+{0xA880,0xA8DF,"Saurashtra"},
+{0xA8E0,0xA8FF,"Devanagari Extended"},
+{0xA900,0xA92F,"Kayah Li"},
+{0xA930,0xA95F,"Rejang"},
+{0xA960,0xA97F,"Hangul Jamo Extended-A"},
+{0xA980,0xA9DF,"Javanese"},
+{0xA9E0,0xA9FF,"Myanmar Extended-B"},
+{0xAA00,0xAA5F,"Cham"},
+{0xAA60,0xAA7F,"Myanmar Extended-A"},
+{0xAA80,0xAADF,"Tai Viet"},
+{0xAAE0,0xAAFF,"Meetei Mayek Extensions"},
+{0xAB00,0xAB2F,"Ethiopic Extended-A"},
+{0xAB30,0xAB6F,"Latin Extended-E"},
+{0xAB70,0xABBF,"Cherokee Supplement"},
+{0xABC0,0xABFF,"Meetei Mayek"},
 {0xAC00,0xD7AF,"Hangul Syllables"},
-{0xD7B0,0xD7FF,"Undefined"},
+{0xD7B0,0xD7FF,"Hangul Jamo Extended-B"},
 {0xD800,0xDB7F,"High Surrogates"},
 {0xDB80,0xDBFF,"High Private Use Surrogates"},
 {0xDC00,0xDFFF,"Low Surrogates"},
 {0xE000,0xE07F,"Private Use Area - Conlang Tengwar"},
 {0xE080,0xE0FF,"Private Use Area - Conlang brie.Cirth"},
+/* gap */
 {0xE2E0,0xE2FF,"Private Use Area - Conlang Xaini"},
 {0xE300,0xE33F,"Private Use Area - Conlang Mizarian"},
 {0xE340,0xE35F,"Private Use Area - Conlang Ziri:nka"},
@@ -154,6 +186,7 @@ struct cr Range_Table []={
 {0xE650,0xE68F,"Private Use Area"},
 {0xE690,0xE6CF,"Private Use Area - Conlang Ewellic"},
 {0xE6D0,0xE6FF,"Private Use Area - Conlang Phaistos Disc"},
+/* gap */
 {0xE740,0xE76F,"Private Use Area - Conlang Unifon"},
 {0xE770,0xE77F,"Private Use Area - Conlang Solresol"},
 {0xE780,0xE7FF,"Private Use Area - Conlang Visible Speech"},
@@ -178,35 +211,82 @@ struct cr Range_Table []={
 {0x10080,0x100FF,"Linear B Ideograms"},
 {0x10100,0x1013F,"Aegean Numbers"},
 {0x10140,0x1018F,"Ancient Greek Numbers"},
-{0x10190,0x102FF,"Undefined"},
+{0x10190,0x101CF,"Ancient Symbols"},
+{0x101D0,0x101FF,"Phaistos Disc"},
+/* gap */
+{0x10280,0x1029F,"Lycian"},
+{0x102A0,0x102DF,"Carian"},
+{0x102E0,0x102FF,"Coptic Epact Numbers"},
 {0x10300,0x1032F,"Old Italic"},
 {0x10330,0x1034F,"Gothic"},
+{0x10350,0x1037F,"Old Permic"},
 {0x10380,0x1039F,"Ugaritic"},
 {0x103A0,0x103DF,"Old Persian"},
+/* gap */
 {0x10400,0x1044F,"Deseret"},
 {0x10450,0x1047F,"Shavian"},
 {0x10480,0x104AF,"Osmanya"},
+{0x104B0,0x104FF,"Osage"},
+{0x10500,0x1052F,"Elbasan"},
+{0x10530,0x1056F,"Caucasian Albanian"},
+{0x10570,0x105BF,"Vithkuqi"},
+{0x105C0,0x105FF,"Todhri"},
+{0x10600,0x1077F,"Linear A"},
+{0x10780,0x107BF,"Latin Extended-F"},
+/* gap */
 {0x10800,0x1083F,"Cypriot Syllabary"},
-{0x10840,0x108FF,"Undefined"},
+{0x10840,0x1085F,"Imperial Aramaic"},
+{0x10860,0x1087F,"Palmyrene"},
+{0x10880,0x108AF,"Nabataean"},
+/* gap */
+{0x108E0,0x108FF,"Hatran"},
 {0x10900,0x1091F,"Phoenician"},
+{0x10920,0x1093F,"Lydian"},
+{0x10940,0x1095F,"Sidetic"},
+/* gap */
+{0x10980,0x1099F,"Meroitic Heiroglyphs"},
 {0x10A00,0x10A5F,"Kharoshthi"},
-{0x10A60,0x11FFF,"Undefined"},
+/*{0x10A60,0x11FFF,"Undefined"},*/
+{0x10A60,0x10A7F,"Old South Arabian"},
+{0x10A80,0x10A9F,"Old North Arabian"},
+{0x10AC0,0x10AFF,"Manichaean"},
+{0x10B00,0x10B3F,"Avestan"},
+{0x10B40,0x10B5F,"Inscriptional Parthean"},
+{0x10B60,0x10B7F,"Inscriptional Pahlavi"},
+{0x10B80,0x10BAF,"Psalter Pahlavi"},
+{0x10C00,0x10C4F,"Old Turkic"},
+/* gap */
+{0x10C80,0x10CFF,"Old Hungarian"},
+{0x10D00,0x10D3F,"Hanifi Rohingya"},
+{0x10D40,0x10D8F,"Garay"},
+{0x10D90,0x11FFF,"Undefined"},
 {0x12000,0x123FF,"Cuneiform"},
 {0x12400,0x1247F,"Cuneiform Numbers and Punctuation"},
 {0x12480,0x1CFFF,"Undefined"},
 {0x1D000,0x1D0FF,"Byzantine Musical Symbols"},
 {0x1D100,0x1D1FF,"Musical Symbols"},
 {0x1D200,0x1D24F,"Ancient Greek Musical Notation"},
-{0x1D250,0x1D2FF,"Undefined"},
+/* gap */
+{0x1D2C0,0x1D2DF,"Kaktovik Numerals"},
+{0x1D2E0,0x1D2FF,"Mayan Numerals"},
 {0x1D300,0x1D35F,"Tai Xuan Jing Symbols"},
 {0x1D360,0x1D37F,"Counting Rod Numerals"},
-{0x1D380,0x1D3FF,"Undefined"},
+/* gap */
 {0x1D400,0x1D7FF,"Mathematical Alphanumeric Symbols"},
 {0x1D800,0x1FFFF,"Undefined"},
 {0x20000,0x2A6DF,"CJK Unified Ideographs Extension B"},
-{0x2A6E0,0x2F7FF,"Undefined"},
+/* gap */
+{0x2A700,0x2B73F,"CJK Unified Ideographs Extension C"},
+{0x2B740,0x2B81F,"CJK Unified Ideographs Extension D"},
+{0x2B820,0x2CEAF,"CJK Unified Ideographs Extension E"},
+{0x2CEB0,0x2EBEF,"CJK Unified Ideographs Extension F"},
+{0x2EBF0,0x2EE5F,"CJK Unified Ideographs Extension I"},
+/* gap */
 {0x2F800,0x2FA1F,"CJK Compatibility Ideographs Supplement"},
-{0x2FAB0,0xDFFFF,"Unused"},
+/* gap */
+{0x2FAB0,0x2FFFF,"Unused"},
+{0x30000,0x3347F,"Undefined"},
+{0x33480,0xDFFFF,"Unused"},
 {0xE0000,0xE007F,"Tags"},
 {0xE0080,0xE00FF,"Unused"},
 {0xE0100,0xE01EF,"Variation Selectors Supplement"},
@@ -240,7 +320,7 @@ int GetRange(UTF32 ch)
   int l;			/* Lower bound of region */
   int u;			/* Upper bound of region */
   int m;			/* Midpoint of region */
-  
+
   l = 0;
   u = Ranges_Defined -1;
 
@@ -259,7 +339,7 @@ void ListSelectedRanges(FILE *fp, int *Flags) {
 
   Maximum_Range_Name_Length = Get_Maximum_Range_Name_Length(Flags);
   for (i = 0; i < Ranges_Defined; i++) {
-    if(Flags[i]) fprintf(fp,"\t%-*s [0x%04X,0x%04X]\n",
+    if(Flags[i]) fprintf(fp,"\t%-*s [0x%04lX,0x%04lX]\n",
 			 Maximum_Range_Name_Length,
 			 Range_Table[i].name,
 			 Range_Table[i].b,
@@ -294,9 +374,9 @@ void ListRanges (FILE *fp, short AlphabeticalP) {
 
   /* Shell sort with special comparisons to handle unused and undefined ranges */
   if(AlphabeticalP) {
-    for(gap = Ranges_Defined/2; gap > 0; gap /= 2){
-      for(i = gap; i < Ranges_Defined; i++){
-	for(j = i-gap; j>= 0; j -= gap){
+    for(gap = Ranges_Defined/2; gap > 0; gap /= 2) {
+      for(i = gap; i < Ranges_Defined; i++) {
+	for(j = i-gap; j>= 0; j -= gap) {
 	  aptr = Range_Table[Indices[j]].name;
 	  bptr = Range_Table[Indices[j+gap]].name;
 	  AUnusedP = BUnusedP = AUndefinedP = BUndefinedP = 0;
