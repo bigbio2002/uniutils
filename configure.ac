@@ -1,7 +1,8 @@
 AC_PREREQ([2.71])
 AC_INIT([uniutils],[2.28],[billposer@alum.mit.edu])
 AC_CONFIG_SRCDIR([unidesc.c])
-AM_CONFIG_HEADER([config.h])
+AM_INIT_AUTOMAKE
+AC_CONFIG_HEADERS([config.h])
 
 AC_DEFUN([AC_HAVE_NUMBER_SEPARATOR],
 [AC_CACHE_CHECK(for number separator, ac_numsep,
@@ -36,5 +37,4 @@ AC_FUNC_MEMCMP
 AC_CHECK_FUNCS([malloc setlocale strtol strtoul strtoull])
 
 AC_CONFIG_FILES([Makefile])
-AM_INIT_AUTOMAKE
 AC_OUTPUT
