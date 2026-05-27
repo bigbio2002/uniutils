@@ -209,7 +209,7 @@ int main (int ac, char *av[])
   int infd;
   long int NeutralChars;
   int UnicodeType;
-  int indent;
+  int indent = 0;
   int i;
   
   int *Ranges_Detected;

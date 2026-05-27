@@ -26,7 +26,7 @@ ShowUsage(void){
   putc('\n',stderr);
 }
 
-main(int ac, char **av) {
+int main(int ac, char **av) {
   u_int32_t cp, cpi, high, low;
   char *istr;
   char *endptr;

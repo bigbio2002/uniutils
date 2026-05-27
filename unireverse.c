@@ -38,7 +38,7 @@ char compdate[]="Compiled " __DATE__ " " __TIME__ ;
 char pgname[]="unireverse";
 
 void
-ShowUsage(void){
+ShowUsage(void) {
   fprintf(stderr,"Read UTF-8 input line-by-line and emit reversed character-by-character.\n");
   fprintf(stderr,"       -h Print help information.\n");
   fprintf(stderr,"       -v Print version information.\n");
@@ -46,7 +46,7 @@ ShowUsage(void){
 }
 
 void
-ShowVersion(void){
+ShowVersion(void) {
   fprintf(stderr,"\n%s  %s\n",pgname,PACKAGE_VERSION);
   fprintf(stderr,"%s\n",compdate);
   fprintf(stderr,"Copyright (C) 2007 William J. Poser\n");
@@ -78,7 +78,7 @@ int main(int ac, char **av) {
   char *ibuf;
   unsigned long LineCnt = 0L;
 
-  char * GetLine(FILE *, int *);
+  char *GetLine(FILE *, int *);
 
   if (ac > 1) {
     if (av[1][0] == '-') {
@@ -86,7 +86,8 @@ int main(int ac, char **av) {
       else if(av[1][1] == 'h') {ShowUsage(); exit(1);}
       else {fprintf(stderr,"Option %c not recognized.\n",av[1][1]); exit(2);}
     }
-    ShowUsage();exit(1);
+    ShowUsage();
+    exit(1);
   }
 
   /* 
@@ -97,8 +98,8 @@ int main(int ac, char **av) {
   while(1) {
     ibuf = GetLine(stdin,&len);
     if(len < 0) break;
-    LineCnt++; 
-    if(len == 0) putchar('\n'); 
+    LineCnt++;
+    if(len == 0) putchar('\n');
 
     obuf = malloc((len + 1) * sizeof(char));
     if(!obuf) {
@@ -149,7 +150,7 @@ int main(int ac, char **av) {
 
 #define INITLENGTH 32
 
-char * GetLine(FILE *fp, int *LineLength)
+char *GetLine(FILE *fp, int *LineLength)
 {
   char c;
   int Available;
@@ -159,27 +160,27 @@ char * GetLine(FILE *fp, int *LineLength)
 
   Available = INITLENGTH;
   CharsRead=0;
-  BytesRead=0;  
-  Line = (char *) malloc((size_t)Available);
+  BytesRead=0;
+  Line = (char *)malloc((size_t)Available);
   if(Line == (char *) 0) return (Line);
 
-  while(1){
+  while(1) {
     c=getc(fp);
-    if(c == '\n'){
+    if(c == '\n') {
       Line[CharsRead]='\0';
       *LineLength=CharsRead;
       return(Line);
     }
-    if(c == EOF){
+    if(c == EOF) {
       Line[CharsRead]='\0';
       if(BytesRead == 0) *LineLength = (-1); /* Signal EOF */
       else *LineLength=CharsRead;
       return(Line);
     }
     BytesRead++;
-    if(CharsRead == (Available-1)){ /* -1 because of null */
+    if(CharsRead == (Available-1)) { /* -1 because of null */
       Available += INITLENGTH/2;
-      Line = (char *) realloc( (void *) Line, (size_t) (Available * sizeof (char)));
+      Line = (char *)realloc( (void *)Line, (size_t)(Available * sizeof(char)));
       if(Line == (char *) 0) return(Line);
     }
     Line[CharsRead++]=c;

@@ -3,8 +3,11 @@
  * Based on  Roman Czyborra:  http://czyborra.com/utf/
  */
 
+#include <stdio.h>
+#include "unicode.h"
+
 void
-putu8(unsigned long c)
+putu8(UTF32 c)
 {
   if (c < 0x80) {		/* ASCII */
     putchar (c);

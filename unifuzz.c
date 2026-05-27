@@ -21,6 +21,7 @@
 #include "config.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 #ifdef HAVE_LOCALE_H
 #include <locale.h>
 #endif
@@ -68,12 +69,14 @@ ShowUsage(void){
   putc('\n',stderr);
 }
 
+void
 EmitLineOfX (unsigned long len, int c) {
   unsigned long i;
   for (i = 0; i < len; i++) putchar(c);
   putchar('\n');
 }
 
+void
 EmitEmbeddedNull() {
   putchar('a');
   putchar('b');
@@ -83,6 +86,7 @@ EmitEmbeddedNull() {
   putchar('\n');
 }
 
+void
 EmitBadUTF8 () {
   /* invalid first byte */
   putchar(0x80);
@@ -97,6 +101,7 @@ EmitBadUTF8 () {
 }
 
 /* Emit the middle character from each range */
+void
 EmitAllRanges(short AboveBMPP) {
   int i;
   UTF32 scp;
@@ -112,6 +117,7 @@ EmitAllRanges(short AboveBMPP) {
   }
 }
 
+void
 EmitRandomCharacters(unsigned long n,short AboveBMPP) {
   UTF32 c;
   unsigned long k = 0;
@@ -131,6 +137,7 @@ EmitRandomCharacters(unsigned long n,short AboveBMPP) {
 }
 
 
+void
 EmitSpecificStrings(short AboveBMPP) {
   extern void putu8(UTF32);
 
@@ -254,7 +261,7 @@ int main (int ac, char *av[])
   if (ScanRangesP) EmitAllRanges(AboveBMPP);
   if(RandomCharactersToEmit) {
     srandom(Seed);
-    if(VerboseP) fprintf(stderr,"Generating %d random characters.\n",RandomCharactersToEmit);
+    if(VerboseP) fprintf(stderr,"Generating %ld random characters.\n",RandomCharactersToEmit);
     printf("Seed = %u\n",Seed);
     EmitRandomCharacters(RandomCharactersToEmit,AboveBMPP);
   }
