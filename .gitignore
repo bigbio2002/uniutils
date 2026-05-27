@@ -1,0 +1,13 @@
+Makefile
+/config.h
+config.status
+stamp-h1
+
+*.o
+ExplicateUTF8
+unidesc
+unifuzz
+unihist
+uniname
+unireverse
+unisurrogate
