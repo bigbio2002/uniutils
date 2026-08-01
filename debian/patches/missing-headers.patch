@@ -1,0 +1,124 @@
+--- a/uniname.c
++++ b/uniname.c
+@@ -23,6 +23,7 @@
+ #include "config.h"
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <ctype.h>
+ #ifdef HAVE_LOCALE_H
+ #include <locale.h>
+ #endif
+--- a/putu8.c
++++ b/putu8.c
+@@ -3,8 +3,11 @@
+  * Based on  Roman Czyborra:  http://czyborra.com/utf/
+  */
+ 
++#include <stdio.h>
++#include "unicode.h"
++
+ void
+-putu8(unsigned long c)
++putu8(UTF32 c)
+ {
+   if (c < 0x80) {		/* ASCII */
+     putchar (c);
+--- a/unihist.c
++++ b/unihist.c
+@@ -143,7 +143,7 @@
+    extern int optopt;
+    extern int opterr;
+    extern UTF32 Get_UTF32_From_UTF8 (int,int *,unsigned char **);
+-   extern void putu8 (wchar_t);
++   extern void putu8 (UTF32);
+ 
+    opterr = 0;			/* We'll handle errors ourselves */
+    while( (oc = getopt(ac,av,"cghuv")) != EOF){
+--- a/unidesc.c
++++ b/unidesc.c
+@@ -209,7 +209,7 @@
+   int infd;
+   long int NeutralChars;
+   int UnicodeType;
+-  int indent;
++  int indent = 0;
+   int i;
+   
+   int *Ranges_Detected;
+--- a/unisurrogate.c
++++ b/unisurrogate.c
+@@ -26,7 +26,7 @@
+   putc('\n',stderr);
+ }
+ 
+-main(int ac, char **av) {
++int main(int ac, char **av) {
+   u_int32_t cp, cpi, high, low;
+   char *istr;
+   char *endptr;
+--- a/unifuzz.c
++++ b/unifuzz.c
+@@ -21,6 +21,7 @@
+ #include "config.h"
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <time.h>
+ #ifdef HAVE_LOCALE_H
+ #include <locale.h>
+ #endif
+@@ -68,12 +69,14 @@
+   putc('\n',stderr);
+ }
+ 
++void
+ EmitLineOfX (unsigned long len, int c) {
+   unsigned long i;
+   for (i = 0; i < len; i++) putchar(c);
+   putchar('\n');
+ }
+ 
++void
+ EmitEmbeddedNull() {
+   putchar('a');
+   putchar('b');
+@@ -83,6 +86,7 @@
+   putchar('\n');
+ }
+ 
++void
+ EmitBadUTF8 () {
+   /* invalid first byte */
+   putchar(0x80);
+@@ -97,6 +101,7 @@
+ }
+ 
+ /* Emit the middle character from each range */
++void
+ EmitAllRanges(short AboveBMPP) {
+   int i;
+   UTF32 scp;
+@@ -112,6 +117,7 @@
+   }
+ }
+ 
++void
+ EmitRandomCharacters(unsigned long n,short AboveBMPP) {
+   UTF32 c;
+   unsigned long k = 0;
+@@ -131,6 +137,7 @@
+ }
+ 
+ 
++void
+ EmitSpecificStrings(short AboveBMPP) {
+   extern void putu8(UTF32);
+ 
+@@ -254,7 +261,7 @@
+   if (ScanRangesP) EmitAllRanges(AboveBMPP);
+   if(RandomCharactersToEmit) {
+     srandom(Seed);
+-    if(VerboseP) fprintf(stderr,"Generating %d random characters.\n",RandomCharactersToEmit);
++    if(VerboseP) fprintf(stderr,"Generating %ld random characters.\n",RandomCharactersToEmit);
+     printf("Seed = %u\n",Seed);
+     EmitRandomCharacters(RandomCharactersToEmit,AboveBMPP);
+   }

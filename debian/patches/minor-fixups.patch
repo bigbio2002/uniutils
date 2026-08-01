@@ -1,0 +1,114 @@
+diff -ur -x .git -x debian uniutils-2.28.orig/Makefile.am uniutils-2.28/Makefile.am
+--- uniutils-2.28.orig/Makefile.am	2023-08-20 14:45:44.000000000 -0400
++++ uniutils-2.28/Makefile.am	2026-05-27 00:38:12.609801055 -0400
+@@ -1,6 +1,9 @@
++AUTOMAKE_OPTIONS = dist-zip dist-bzip2
++
+ bin_PROGRAMS = unidesc uniname unihist ExplicateUTF8 unireverse unifuzz unisurrogate
+ bin_SCRIPTS = utf8lookup
+ dist_man_MANS = unidesc.1 uniname.1 ExplicateUTF8.1 unihist.1 unireverse.1 unifuzz.1 unisurrogate.1
++
+ unidesc_SOURCES = Get_UTF32_From_UTF8i.c unidesc.c Get_UTF32i.c Read_UMagic_Number.c unirange.c ExplicateBadUTF8.c binfmt.c
+ uniname_SOURCES = uniname.c Get_UTF32_From_UTF8i.c Get_UTF32i.c unames.c unirange.c offsettbl.c NelsonTbl.c putu8.c ExplicateBadUTF8.c binfmt.c
+ unihist_SOURCES = unihist.c Get_UTF32_From_UTF8i.c  putu8.c ExplicateBadUTF8.c binfmt.c
+@@ -9,17 +12,7 @@
+ unifuzz_SOURCES = unifuzz.c putu8.c unirange.c
+ unisurrogate_SOURCES = unisurrogate.c
+ noinst_HEADERS = nelson.h  offsettbl.h  unicode.h  uniftypes.h  unirange.h  utf8error.h
++
+ LOCALEDIR=/usr/local/share/locale
+ AM_CFLAGS = -DLOCALEDIR=\"${LOCALEDIR}\" -fPIE
+-AUTOMAKE_OPTIONS = dist-zip dist-bzip2
+ EXTRA_DIST = genunames.awk TestData utf8lookup CREDITS
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+diff -ur -x .git -x debian uniutils-2.28.orig/README uniutils-2.28/README
+--- uniutils-2.28.orig/README	2020-11-20 03:28:53.000000000 -0500
++++ uniutils-2.28/README	2026-05-27 00:38:12.613801055 -0400
+@@ -23,7 +23,7 @@
+ 
+ awk -f genunames.awk < UnicodeData.txt > unames.c
+ 
+-If Unicde ranges are added you will also need to update the file unirange.c.
++If Unicode ranges are added you will also need to update the file unirange.c.
+ Then recompile.
+ 
+ The directory TestData contains a number of test files.
+diff -ur -x .git -x debian uniutils-2.28.orig/configure.ac uniutils-2.28/configure.ac
+--- uniutils-2.28.orig/configure.ac	2023-08-20 14:43:18.000000000 -0400
++++ uniutils-2.28/configure.ac	2026-05-27 00:38:12.629801055 -0400
+@@ -1,7 +1,8 @@
+ AC_PREREQ([2.71])
+ AC_INIT([uniutils],[2.28],[billposer@alum.mit.edu])
+ AC_CONFIG_SRCDIR([unidesc.c])
+-AM_CONFIG_HEADER([config.h])
++AM_INIT_AUTOMAKE
++AC_CONFIG_HEADERS([config.h])
+ 
+ AC_DEFUN([AC_HAVE_NUMBER_SEPARATOR],
+ [AC_CACHE_CHECK(for number separator, ac_numsep,
+@@ -36,5 +37,4 @@
+ AC_CHECK_FUNCS([malloc setlocale strtol strtoul strtoull])
+ 
+ AC_CONFIG_FILES([Makefile])
+-AM_INIT_AUTOMAKE
+ AC_OUTPUT
+diff -ur -x .git -x debian uniutils-2.28.orig/unihist.c uniutils-2.28/unihist.c
+--- uniutils-2.28.orig/unihist.c	2020-11-20 03:28:53.000000000 -0500
++++ uniutils-2.28/unihist.c	2026-08-01 00:43:32.935924285 -0400
+@@ -50,29 +50,29 @@
+ void
+ ShowUsage(void){
+   fprintf(stderr,
+-	  gettext("Filter to generate a histogram of the Unicode characters in the input.\n"));
++	  "%s", gettext("Filter to generate a histogram of the Unicode characters in the input.\n"));
+   fprintf(stderr,
+-	  gettext("       -c Suppress printing of counts and percentages.\n"));
++	  "%s", gettext("       -c Suppress printing of counts and percentages.\n"));
+   fprintf(stderr,
+-	  gettext("       -g Suppress printing of glyphs.\n"));
++	  "%s", gettext("       -g Suppress printing of glyphs.\n"));
+   fprintf(stderr,
+-	  gettext("       -u Suppress printing of code as text.\n"));
++	  "%s", gettext("       -u Suppress printing of code as text.\n"));
+   fprintf(stderr,
+-	  gettext("       -h Print this help message.\n"));
++	  "%s", gettext("       -h Print this help message.\n"));
+   fprintf(stderr,
+-	  gettext("       -v Print version.\n"));
++	  "%s", gettext("       -v Print version.\n"));
+ }
+ 
+ void
+ ShowVersion(void){
+   fprintf(stderr,"\n%s  %s\n",pgname,PACKAGE_VERSION);
+ #ifdef BMPONLY
+-  fprintf(stderr,gettext("This version compiled to handle only the BMP.\n"));
++  fprintf(stderr,"%s",gettext("This version compiled to handle only the BMP.\n"));
+ #endif
+   fprintf(stderr,gettext("Compiled %s.\n"),compdate);
+   fprintf(stderr,"Copyright 2005-2008 William J. Poser\n");
+-  fprintf(stderr,gettext("Released under the terms of the GNU General Public License, version 3.\n"));
+-  fprintf(stderr,gettext("Report bugs to: billposer@alum.mit.edu.\n"));
++  fprintf(stderr,"%s",gettext("Released under the terms of the GNU General Public License, version 3.\n"));
++  fprintf(stderr,"%s",gettext("Report bugs to: billposer@alum.mit.edu.\n"));
+ }
+ 
+ int
+@@ -197,7 +197,7 @@
+        fprintf(stderr,
+ 	       gettext("This version of %s has been compiled to handle only characters in the BMP.\n"),pgname);
+        fprintf(stderr,
+-	       gettext("Recompile with BMPONLY undefined to handle all of Unicode.\n"));
++	       "%s", gettext("Recompile with BMPONLY undefined to handle all of Unicode.\n"));
+        exit(3);
+      }
+ #endif

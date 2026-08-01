@@ -1,0 +1,17 @@
+--- a/unisurrogate.1
++++ b/unisurrogate.1
+@@ -1,10 +1,10 @@
+-.TH unisurr 1 "April, 2009"
++.TH unisurrogate 1 "April, 2009"
+ .SH NAME
+-unisurr \- Given a Unicode codepoint outside plane 0, reports its surrogate decomposition
++unisurrogate \- Given a Unicode codepoint outside plane 0, reports its surrogate decomposition
+ .SH SYNOPSIS
+-.B unisurr ([option flags]) codepoint
++.B unisurrogate ([option flags]) codepoint
+ .SH DESCRIPTION
+-.I unisurr
++.I unisurrogate
+ reads a Unicode codepoint from the command line and, if it lies outside plane 0, reports
+ its UTF-16 surrogate decomposition. The codepoint may be given in raw hexadecimal or
+ with the prefixes "0x" or "U+".
