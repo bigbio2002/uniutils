@@ -82,7 +82,7 @@ HandleReadError(UTF32 c, unsigned char *rp, long LineCnt, long CharCnt, long Byt
   extern void ExplicateBadUTF8(FILE *, unsigned char *);
 
   switch (c)
-    {
+    { 
     case UTF8_NOTENOUGHBYTES:
       fprintf(stderr,gettext("Truncated UTF-8 sequence encountered at line %ld, character %ld, byte %ld.\n"),LineCnt, CharCnt, ByteCnt);
       exit(1);
@@ -184,9 +184,9 @@ main(int ac, char **av)
    /* Initialize counts */
    for(i=0L;i<CHARSETSIZE;i++) CharacterCounts[i] = 0L;
    TotalChars = 0L;
-
+   
    /* Count */
-   while ( (c = Get_UTF32_From_UTF8(infd,&UCBytes,&rawptr)) <= UNI_MAX_UTF32){
+   while ( (c = Get_UTF32_From_UTF8(infd,&UCBytes,&rawptr)) <= UNI_MAX_UTF32){  
      ByteOffset += UCBytes;
      if (c == 0x000A) LineNumber++;
 #ifdef BMPONLY
