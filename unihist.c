@@ -50,29 +50,29 @@ static long CharacterCounts[CHARSETSIZE];
 void
 ShowUsage(void){
   fprintf(stderr,
-	  "%s", gettext("Filter to generate a histogram of the Unicode characters in the input.\n"));
+	  gettext("Filter to generate a histogram of the Unicode characters in the input.\n"));
   fprintf(stderr,
-	  "%s", gettext("       -c Suppress printing of counts and percentages.\n"));
+	  gettext("       -c Suppress printing of counts and percentages.\n"));
   fprintf(stderr,
-	  "%s", gettext("       -g Suppress printing of glyphs.\n"));
+	  gettext("       -g Suppress printing of glyphs.\n"));
   fprintf(stderr,
-	  "%s", gettext("       -u Suppress printing of code as text.\n"));
+	  gettext("       -u Suppress printing of code as text.\n"));
   fprintf(stderr,
-	  "%s", gettext("       -h Print this help message.\n"));
+	  gettext("       -h Print this help message.\n"));
   fprintf(stderr,
-	  "%s", gettext("       -v Print version.\n"));
+	  gettext("       -v Print version.\n"));
 }
 
 void
 ShowVersion(void){
   fprintf(stderr,"\n%s  %s\n",pgname,PACKAGE_VERSION);
 #ifdef BMPONLY
-  fprintf(stderr,"%s",gettext("This version compiled to handle only the BMP.\n"));
+  fprintf(stderr,gettext("This version compiled to handle only the BMP.\n"));
 #endif
   fprintf(stderr,gettext("Compiled %s.\n"),compdate);
   fprintf(stderr,"Copyright 2005-2008 William J. Poser\n");
-  fprintf(stderr,"%s",gettext("Released under the terms of the GNU General Public License, version 3.\n"));
-  fprintf(stderr,"%s",gettext("Report bugs to: billposer@alum.mit.edu.\n"));
+  fprintf(stderr,gettext("Released under the terms of the GNU General Public License, version 3.\n"));
+  fprintf(stderr,gettext("Report bugs to: billposer@alum.mit.edu.\n"));
 }
 
 int
@@ -197,7 +197,7 @@ main(int ac, char **av)
        fprintf(stderr,
 	       gettext("This version of %s has been compiled to handle only characters in the BMP.\n"),pgname);
        fprintf(stderr,
-	       "%s", gettext("Recompile with BMPONLY undefined to handle all of Unicode.\n"));
+	       gettext("Recompile with BMPONLY undefined to handle all of Unicode.\n"));
        exit(3);
      }
 #endif

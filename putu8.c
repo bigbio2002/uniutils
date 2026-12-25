@@ -2,7 +2,6 @@
  * Takes a UTF-32 code as input and outputs UTF-8.
  * Based on  Roman Czyborra:  http://czyborra.com/utf/
  */
-
 #include <stdio.h>
 #include "unicode.h"
 

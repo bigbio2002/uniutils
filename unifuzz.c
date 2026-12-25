@@ -69,15 +69,13 @@ ShowUsage(void){
   putc('\n',stderr);
 }
 
-void
-EmitLineOfX (unsigned long len, int c) {
+void EmitLineOfX (unsigned long len, int c) {
   unsigned long i;
   for (i = 0; i < len; i++) putchar(c);
   putchar('\n');
 }
 
-void
-EmitEmbeddedNull() {
+void EmitEmbeddedNull() {
   putchar('a');
   putchar('b');
   putchar(0x00);
@@ -86,8 +84,7 @@ EmitEmbeddedNull() {
   putchar('\n');
 }
 
-void
-EmitBadUTF8 () {
+void EmitBadUTF8 () {
   /* invalid first byte */
   putchar(0x80);
   putchar(0x80);
@@ -101,8 +98,7 @@ EmitBadUTF8 () {
 }
 
 /* Emit the middle character from each range */
-void
-EmitAllRanges(short AboveBMPP) {
+void EmitAllRanges(short AboveBMPP) {
   int i;
   UTF32 scp;
   extern int Ranges_Defined;
@@ -117,8 +113,7 @@ EmitAllRanges(short AboveBMPP) {
   }
 }
 
-void
-EmitRandomCharacters(unsigned long n,short AboveBMPP) {
+void EmitRandomCharacters(unsigned long n,short AboveBMPP) {
   UTF32 c;
   unsigned long k = 0;
   extern void putu8(UTF32);
@@ -137,8 +132,7 @@ EmitRandomCharacters(unsigned long n,short AboveBMPP) {
 }
 
 
-void
-EmitSpecificStrings(short AboveBMPP) {
+void EmitSpecificStrings(short AboveBMPP) {
   extern void putu8(UTF32);
 
   putu8(0x0041);		/* A with acute accent */

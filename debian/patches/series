@@ -1,0 +1,11 @@
+uniname_typo.diff
+gcc-14.patch
+uniutils-2.27-unicode14.diff
+unicode15.patch
+uniutils-2.28-unicode16.diff
+unicode16-17.patch
+#unicode17.patch
+unicode18.patch
+unisurr-manpage.patch
+missing-headers.patch
+#minor-fixups.patch
