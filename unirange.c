@@ -397,6 +397,7 @@ struct cr Range_Table []={
 {0x1D100,0x1D1FF,"Musical Symbols"},
 {0x1D200,0x1D24F,"Ancient Greek Musical Notation"},
 {0x1D250,0x1D28F,"Musical Symbols Supplement"},
+{0x1D290,0x1D2BF,"Undefined / Unused"},
 {0x1D2C0,0x1D2DF,"Kaktovik Numerals"},
 {0x1D2E0,0x1D2FF,"Mayan Numerals"},
 {0x1D300,0x1D35F,"Tai Xuan Jing Symbols"},
